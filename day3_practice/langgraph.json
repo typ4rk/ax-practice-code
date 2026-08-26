@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "react_agent": "./e1_react_agent.py:graph",
+    "cycle": "./c3_cycle.py:graph"
+  },
+  "env": "../.env"
+}
