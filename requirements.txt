@@ -18,6 +18,7 @@ kiwipiepy
 
 # LangGraph (3일차~)
 langgraph
+langgraph-cli[inmem]        # langgraph dev (로컬 개발 서버 / LangGraph Studio)
 langgraph-checkpoint-sqlite
 langgraph-supervisor
 
