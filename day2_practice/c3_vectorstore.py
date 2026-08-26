@@ -2,7 +2,7 @@
 from dotenv import load_dotenv
 from langchain_aws import BedrockEmbeddings
 from langchain_chroma import Chroma
-from metadata import load_chunks  # metadata.py 참조
+from b4_metadata import load_chunks  # metadata.py 참조
 
 load_dotenv()
 embeddings = BedrockEmbeddings(
