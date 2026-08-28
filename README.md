@@ -194,3 +194,5 @@ HITL 은 위험한 도구 호출을 막지만, 모델이 호출하도록 입력�
 - [garrytan/gstack](https://github.com/garrytan/gstack)
   . Think → Plan → Build → Review → Test → Ship → Reflect
   . /office-hours, /plan-ceo-review ...
+- [cerebras.ai/how-we-built-our-knowledge-base](https://www.cerebras.ai/blog/how-we-built-our-knowledge-base)
+- [quiz](https://quiz-app-pearl-two-66.vercel.app/)
