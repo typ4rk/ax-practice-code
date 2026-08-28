@@ -1,4 +1,4 @@
-# Course
+﻿# Course
 ## Day1 (LangChain)
 
 ## Day2 (RAG)
@@ -184,3 +184,13 @@ HITL 은 위험한 도구 호출을 막지만, 모델이 호출하도록 입력�
 1. 민감정보 노출 -> 마스킹
 2. 범위 이탈 -> 고정 문구로 대체
 3. 근거 없는 단정 -> 확인 안내 덧붙이기 (GroundingCheck)
+
+### Final
+<img src="imgs/sds-ax-05-05_agent_flow.png"></img>
+- [day5_final.pay](day5_practice/day5_final.py)
+
+
+## References
+- [garrytan/gstack](https://github.com/garrytan/gstack)
+  . Think → Plan → Build → Review → Test → Ship → Reflect
+  . /office-hours, /plan-ceo-review ...
