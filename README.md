@@ -196,3 +196,83 @@ HITL 은 위험한 도구 호출을 막지만, 모델이 호출하도록 입력�
   . /office-hours, /plan-ceo-review ...
 - [cerebras.ai/how-we-built-our-knowledge-base](https://www.cerebras.ai/blog/how-we-built-our-knowledge-base)
 - [quiz](https://quiz-app-pearl-two-66.vercel.app/)
+
+## Day6 (Multi-Agent and Supervisor)
+### Supervisor pattern
+### Hierarchical pattern
+### Network pattern
+
+## Day7 (Plan-and-Execute)
+### Planning
+ "출장 규정을 찾고 물류플랫폼팀 프로젝트 비용을 조회해서 보고서로 정리"처럼 단계가 여럿인 요청을 주면 어떻게 될까요? ReAct는 한 걸음 앞만 봅니다. 그래서 세 가지가 불편해집니다.
+
+- 매번 새로 고민합니다. 
+  단계마다 LLM이 다음 행동을 다시 정하므로 호출 비용이 늘어납니다
+- 길을 잃으면 되돌릴 곳이 없습니다. 
+  중간에 엇나가면 처음부터 다시 시작해야 합니다
+- 어디까지 왔는지 모릅니다. 
+  사용자 입장에서 진행 상황을 추적할 수 없습니다
+  요리로 치면 차이가 이렇습니다.
+
+ReAct: "도마를 봤다, 양파를 썰자, 양파를 썰었다, 다음은 뭐지?" 매번 즉석에서 정합니다
+
+Plan-and-Execute: "1) 양파 썰기 2) 볶기 3) 간하기"를 미리 정해 놓고 순서대로 실행합니다
+한 걸음 앞만 보는 것이 문제였으니 답은 간단합니다.
+
+먼저 전체 계획을 세우고 그 다음에 순서대로 실행합니다. 이것이 Plan-and-Execute(계획 후 실행) 패턴입니다. 계획을 세우는 일과 실행하는 일을 다른 노드가 맡도록 네 개로 나눕니다.
+
+<img src="imgs/sds-ax-07-01_planning_table.png"></img> 
+<img src="imgs/sds-ax-07-01_planning_flow.png"></img> 
+
+```python
+from typing import TypedDict, Annotated
+from operator import add
+
+class State(TypedDict):
+    user_request: str                                  # 사용자 원본 요청
+    plan: list[str]                                    # 남은 단계 (실행할 때마다 앞에서 제거)
+    past_steps: Annotated[list[tuple[str, str]], add]  # (단계, 결과) 누적
+    final_response: str                                # 최종 답변
+```
+
+- past_steps 는 쌓여야 합니다. 
+  . Annotated[..., add]로 선언해 리듀서(이전 값과 새 값을 합치는 함수)가 누적하게 합니다. 
+  . execute가 반환한 (단계, 결과) 튜플이 리스트에 계속 붙습니다
+- plan 은 줄어들어야 합니다. 
+  . 매번 덮어씁니다. 
+  . execute가 첫 단계를 뺀 새 리스트를 반환하면 남은 계획이 한 단계씩 짧아집니다.
+
+- plan 의 조건
+  . 각 단계가 명확해야 합니다 (모호한 표현 금지)
+  . 너무 잘게 쪼개지 않습니다 (1단계 = 도구 호출 1번 정도)
+  . 순서가 의미 있어야 합니다 (앞 단계 결과를 뒤 단계가 쓰는 의존 관계 고려)
+  . 5-7단계 정도가 적당하다고 봅니다 (너무 많으면 LLM이 추적하지 못하는 문제가 발생할 수 있습니다)
+
+<img src="imgs/sds-ax-07-01_diff_react_vs_plan-and-execute_flow.png"></img>
+
+### Long-term memory
+<img src="imgs/sds-ax-07-02_long-term-memory_table.png"></img>
+
+종류를 알아도 막상 대화 중에 이걸 저장해야 하나 헷갈립니다.
+
+"이걸 다음 대화에서 알면 더 좋은 답변이 나오는가?" 라고 생각이 들면 저장합니다.
+
+반대로 다음 네 가지는 저장하면 안 됩니다. 저장해 둘수록 답변이 나빠지거나 위험해지는 것들입니다.
+
+- 일회성 질문: 그 자리에서 답하면 끝나는 내용입니다.
+- 추측: 사용자가 명시적으로 말하지 않은 내용입니다.
+- 민감 정보: 비밀번호, 카드번호, 주민등록번호가 대표적입니다.
+- 금방 가치가 없어지는 정보: 시간이 지나면 무의미해지는 내용입니다.
+
+💡
+Info
+단기 기억은 thread_id 단위이고 장기 기억은 user_id 단위라는 구분을 익혔습니다.
+
+### Tracer (callback)
+
+### 보안, 운영 체크리스트
+<img src="imgs/sds-ax-07-04_security_checklist_on_layers.
+png"></img>
+
+각 단계별 프롬프트 주입 공격
+<img src="imgs/sds-ax-07-04_security_checklist_on_layers_table.png"></img>
