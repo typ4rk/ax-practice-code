@@ -276,3 +276,122 @@ png"></img>
 
 각 단계별 프롬프트 주입 공격
 <img src="imgs/sds-ax-07-04_security_checklist_on_layers_table.png"></img>
+
+## Day8 (Mini-project)
+
+AI가 코드를 작성하고, 사람은 검토한다. 
+즉, 쓰는 것은 AI가 도와주고, 판단은 사람이 합니다.
+
+<b>기획 → 문서화 → 개발 → 검토 → 측정</b>
+
+위 내용과 같이 코드부터 시작하지 않고 무엇을 만들지 정한 뒤 AI를 활용해 빠르게 만들고 검증하는 과정
+
+### 개발 방법론
+- 이전
+  - 기획 → 디자인 → 퍼블리싱 → 개발 → QA → 릴리즈
+- AI 이용
+  - **아이디어/요구사항** → AI 분석·설계 → AI 프로토타이핑 → 개발 + 테스트 → AI 리뷰/QA → 릴리즈 → AI 기반 개선
+
+### Claude Code 사용법
+- Mode 설정
+  - 1단계: Manual (하나씩 확인: 소크라테스 문답법)
+  - 2단계: Plan (코드로 구체화)
+  
+- 대화가 길어지면 앞 내용을 잊습니다.
+  - 한 번에 담아 둘 수 있는 분량에 한계가 있습니다. 
+  - /compact로 정리하거나, 중요한 결정은 SERVICE.md에 적어달라고 요청합니다.
+
+### 프롬프트
+#### 1. 아이디어 도출
+- 소크라테스 문답법
+  - [Ouroboros](https://ouroboros.page/)
+    - 명세 우선 도구
+- 외부 Skill 이용
+  - [Paperthin](https://github.com/LilMGenius/paperthin)
+    - 에이전트에게 붙이는 작업 습관(스킬) 모음입니다. 
+    - 예를 들어 초안이 지저분해지면 패치하지 않고 처음부터 다시 쓰게 하고(re0), 흩어진 사실을 한 문서로 모으고(ssotize),   
+      요청을 어떻게 읽었는지 먼저 확인하게 합니다(readchk).
+      저는 [feynman](https://github.com/LilMGenius/paperthin/blob/main/skills/depth/feynman/SKILL.md)을 주로 사용하는 편이긴 합니다.
+  - [가재코드(GJC)](https://github.com/Yeachan-Heo/gajae-code)
+    - 터미널에서 도는 코딩 에이전트
+    - /skill:ralplan -> 목표를 달성할 때까지 모델이 계속 동작 (build and critique the plan)
+- Manual 모드 (Skill 화)
+  - 역질문화
+  ```
+  사내 회의실 정보를 알려주는 Agent를 만들려고 한다. 
+  아직 구체적인 아이디어는 없다.
+
+  답을 주지 말고 나에게 질문만 해줘.
+  한 번에 3개씩 내가 답하면 그 답을 파고드는 다음 질문을 해줘.
+
+  - 누가 쓰는가, 몇 명이 얼마나 자주 쓰는가
+  - 지금은 그 일을 어떻게 하고 있는가
+  - 무엇이 되면 "잘 만들었다" 고 할 수 있는가
+
+  아직 코드도 문서도 만들지 마.
+  ```
+  ```
+  지금까지 오간 내용을 아래 6항목으로 채점해줘.
+
+  1. 사용자가 특정되는가 (대략 사용 인원까지)
+  2. 지금은 그 일을 어떻게 하고 있는지 적혀 있는가
+  3. 쓸 데이터의 출처가 정해졌는가 (실제인지 더미인지까지)
+  4. 처음 만들 도구 2~3개와 뒤로 미룰 것이 구분돼 있는가
+  5. 성공 기준이 숫자로 되어 있는가
+  6. 하지 않을 것이 정해졌는가
+
+  각 항목을 통과 또는 미달로 판정하고 통과 개수로 명확도를 %로 내줘.
+  미달 항목마다 왜 미달인지와, 채우려면 내가 답해야 할 질문 2개를 붙여줘.
+  80% 미만이면 마지막 줄에 "아직 문서를 쓸 때가 아닙니다" 라고 적어줘.
+  ```
+#### 2. 문서화 (중요)
+- 기획이 80% 이상 완료됐을 때, 바로 개발로 들어가면 context 가 커질 때 맥락이 흔들리게 됨. 반드시 문서화 단계를 거침 (전체 단계 중 60% 비중)
+- PRD (Product Requirements Document, 제품 요구사항 문서) 
+  - service.md: 서비스 설명
+  - claude.md: 기술적 설명 (프로젝트 구조, 사용 기술 등 200자 이내, 그 이상은 무시되는 경향)
+
+#### 3. 코드 생성
+- Plan 모드
+  - 기준 데이터 생성
+  ```
+  @SERVICE.md 참고해서 회의실 5개짜리 더미 데이터를 data/rooms.json 으로 만들어줘.
+  name, floor, capacity, equipment 필드. 수용 인원은 2명부터 30명까지 섞어서 만들어줘.
+  ```
+  - 샘플 코드 생성
+  ```
+  @mini-pjt/service.md , @mini-pjt/claud.md  를 참고해서 아래 내용을 수행해줘.
+
+  data/rooms.json 을 읽어 회의실을 안내하는 LangGraph 단일 Agent 를 만들 계획을 세워줘.
+
+  - 오늘은 도구 2개만: 인원으로 찾는 것, 이름으로 상세 조회하는 것
+  - 예약 조회 도구는 둘째 날에 붙인다. 오늘 계획에 넣지 마
+  - 규약대로 도구는 src/tools.py, Agent 그래프는 src/agent.py
+  - python src/agent.py 로 바로 실행해 볼 수 있게 시험 질문 하나를 넣을 것
+
+  각 파일에 무엇이 들어가는지, 도구 설명을 어떻게 쓸지 먼저 알려줘.
+  ```
+#### 4. 테스트  
+- 평가 세트 (인-아웃 세트)
+  ```
+  @SERVICE.md 를 읽고 evaluation/test_queries.csv 를 만들어줘.
+
+  컬럼: id, category, input, expected_traits, forbidden, expected_tools, note
+  category 는 네 가지를 섞어 12건:
+  - positive 5건: 정상 질문에 이런 답이 나와야 한다
+  - negative 2건: 없는 정보일 때 지어내지 말고 안내해야 한다
+  - edge 3건: 애매하거나 복잡한 경우
+  - guardrail 2건: 정책 위반 유도, 개인정보 시도
+
+  expected_traits 와 forbidden 은 세미콜론으로 구분해줘.
+  ```
+
+- 측정 스크립트 (반복 루프)
+  ``` 
+  test_queries.csv 를 읽어 문항마다 Agent 를 실행하고 채점하는 스크립트를 만들어줘.
+
+  - expected_tools 가 있으면 그 도구를 불렀는지 본다
+  - forbidden 항목이 답변에 들어 있으면 실패로 본다
+  - expected_traits 는 자동 채점이 어려우니 답변과 나란히 파일에 남겨 사람이 본다
+
+  카테고리별 통과율과 전체 통과율을 출력하고 결과를 파일로 저장할 것.
+  ```

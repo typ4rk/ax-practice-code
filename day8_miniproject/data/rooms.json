@@ -1,0 +1,32 @@
+[
+  {
+    "name": "포커스룸",
+    "floor": 3,
+    "capacity": 2,
+    "equipment": ["화이트보드"]
+  },
+  {
+    "name": "회의실 A",
+    "floor": 3,
+    "capacity": 6,
+    "equipment": ["TV 모니터", "화이트보드"]
+  },
+  {
+    "name": "회의실 B",
+    "floor": 5,
+    "capacity": 10,
+    "equipment": ["프로젝터", "화상회의 장비", "화이트보드"]
+  },
+  {
+    "name": "세미나실",
+    "floor": 5,
+    "capacity": 16,
+    "equipment": ["프로젝터", "마이크", "화상회의 장비"]
+  },
+  {
+    "name": "대회의실",
+    "floor": 7,
+    "capacity": 30,
+    "equipment": ["프로젝터", "마이크", "화상회의 장비", "스피커폰"]
+  }
+]
