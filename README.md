@@ -395,3 +395,45 @@ AI가 코드를 작성하고, 사람은 검토한다.
 
   카테고리별 통과율과 전체 통과율을 출력하고 결과를 파일로 저장할 것.
   ```
+
+## Day10 (Tips)
+### 개발환경
+- [ADE](https://www.onorca.dev/)
+  - 여러 AI 병렬 구동
+  - git worktree 관리
+  - 모바일 구동 가능
+- [aside](https://aside.com/)
+  - 자동 로그인 후 AI 구동 (개인정보 자체 저장)
+- [AI on Chrome](https://developer.chrome.com/docs/ai/webmcp?hl=ko)
+  - [github.io|pocodingwer](https://pocodingwer.github.io/develop/2026/09/02/webmcp/)
+
+### Skills and Ideas
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md)
+- [mcpservers](https://mcpservers.org/ko/agent-skills)
+- [superpowers](https://github.com/obra/superpowers)
+  - [superpowers/brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md)
+- [public-apis-4kr](https://github.com/yybmion/public-apis-4Kr)
+
+### Trends
+- [깃밥](https://www.gitbap.com/)
+
+### Agent 개발
+- [Course](https://uncovered-decade-0f3.notion.site/7003b698d6d14503ad501703f0d2fb4b?v=4458a54d87ef44de8e53ee32e548a6ae)
+- [500-AI-Agents](https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/main/agents/20-multi-agent-debate/agent.py)
+- [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team/finance_agent_team.py)
+- [Stockagent](https://github.com/MingyuJ666/Stockagent)
+
+
+### 크롤링 차단 우회
+- Jittering, Proxy routing
+- main 주소를 통한 접속 시 차단 가능성
+- SNS API 제공 사이트 통해 검색 (트랜드, 마케팅, 커머스 등)
+  - https://apify.com/
+  - https://brightdata.com/products/web-scraper
+
+### UI 접근
+- pywinauto, pywin32
+
+### 기타
+[padlet](https://padlet.com/ucanlabs/sds-ax-1-aeh67w2kj28h4r3q)
+[mini-projects](https://ax-minipjt-gallery.vercel.app/)
